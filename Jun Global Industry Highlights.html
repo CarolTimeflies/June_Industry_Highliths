@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Global Games Industry Monthly Hotspots Report 2026.06</title>
+<style>
+/* === RESET & BASE === */
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;background:var(--bg-primary);color:var(--text-primary);line-height:1.6;-webkit-font-smoothing:antialiased}
+.container{max-width:800px;margin:0 auto;padding:0 16px 120px}
+
+/* === DESIGN TOKENS === */
+:root{
+--bg-primary:#F7F5F2;--bg-secondary:#FAF8F4;--bg-tertiary:#F0EDEA;
+--surface:#FFFFFF;--surface-hover:#FAFAF8;--surface-muted:#F5F3EF;
+--text-primary:#1F1C24;--text-secondary:#5E5866;--text-tertiary:#9892A0;--text-quaternary:#B8B3BF;
+--text-inverse:#FFFFFF;--border:#E5E1DA;--border-strong:#D5D0C8;--border-subtle:#F0EDE8;
+--accent-blue:#5A7A91;--accent-sage:#7A9E7D;--accent-warm:#B0855A;--accent-rose:#A8726D;
+--accent-lavender:#8A7FA0;--accent-amber:#B89C5A;--accent-blue-deep:#3D5A6E;--accent-warm-deep:#8C6540;
+--shadow-sm:0 1px 3px rgba(31,28,36,0.04),0 1px 2px rgba(31,28,36,0.02);
+--shadow-md:0 4px 12px rgba(31,28,36,0.06),0 2px 4px rgba(31,28,36,0.03);
+--shadow-lg:0 8px 24px rgba(31,28,36,0.08),0 4px 8px rgba(31,28,36,0.04);
+--shadow-hover:0 12px 32px rgba(31,28,36,0.10),0 6px 12px rgba(31,28,36,0.05);
+--drawer-shadow:-4px 0 24px rgba(31,28,36,0.10),-1px 0 8px rgba(31,28,36,0.04);
+}
+
+/* === TAB BAR === */
+.tab-bar{position:sticky;top:0;z-index:100;background:rgba(247,245,242,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:12px 0;display:flex;gap:8px;overflow-x:auto}
+.tab-btn{padding:8px 16px;border-radius:20px;border:1px solid var(--border);background:var(--surface);color:var(--text-secondary);font-size:13px;cursor:pointer;white-space:nowrap;transition:all 0.2s}
+.tab-btn:hover{background:var(--surface-hover)}
+.tab-btn.active{background:var(--text-primary);color:var(--text-inverse);border-color:var(--text-primary)}
+
+/* === PANELS === */
+.panel{display:none;padding:24px 0 80px}
+.panel.active{display:block}
+
+/* === HEADER === */
+.header-area{padding:32px 0 24px}
+.header-area h1{font-size:28px;font-weight:700;letter-spacing:-0.5px;margin-bottom:6px}
+.header-date{font-size:15px;color:var(--text-secondary);margin-bottom:6px}
+.subtitle{color:var(--text-secondary);font-size:15px;margin-bottom:24px}
+.counter-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:32px}
+.counter-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 16px;text-align:center;box-shadow:var(--shadow-sm)}
+.counter-card .number{font-size:36px;font-weight:700;color:var(--text-primary);line-height:1}
+.counter-card .label{font-size:12px;color:var(--text-tertiary);margin-top:4px}
+
+/* EXECUTIVE SNAPSHOT */
+.exec-snapshot{background:linear-gradient(135deg,#3D5A6E 0%,#5A7A91 100%);border-radius:16px;padding:28px 24px;color:#fff;margin-bottom:32px;box-shadow:var(--shadow-lg)}
+.exec-badge{display:inline-block;background:rgba(255,255,255,0.15);color:#fff;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:0.5px;margin-bottom:12px}
+.exec-title{font-size:20px;font-weight:700;margin-bottom:12px;letter-spacing:-0.3px}
+.exec-body{font-size:15px;line-height:1.7;color:rgba(255,255,255,0.9)}
+.exec-body p:last-child{margin-top:12px}
+
+/* SUMMARY NAVIGATION */
+.summary-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:32px}
+.nav-item{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;cursor:pointer;transition:all 0.2s;box-shadow:var(--shadow-sm)}
+.nav-item:hover{box-shadow:var(--shadow-hover);transform:translateY(-2px);border-color:var(--accent-blue)}
+.nav-icon{font-size:24px;margin-bottom:8px}
+.nav-title{font-size:14px;font-weight:600;color:var(--text-primary);margin-bottom:4px}
+.nav-count{font-size:11px;font-weight:600;color:var(--accent-blue);background:var(--bg-tertiary);padding:2px 8px;border-radius:10px;margin-left:6px}
+.nav-desc{font-size:12px;color:var(--text-secondary);line-height:1.5}
+
+/* === SECTION HEADINGS === */
+.section-h{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:600;margin:32px 0 16px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.meta-tag{font-size:11px;color:var(--text-tertiary);background:var(--surface-muted);padding:2px 8px;border-radius:4px;display:inline-block;margin-bottom:8px}
+.section-h .meta-tag{margin-bottom:0;font-size:10px}
+
+/* === SIGNAL GRID & CARDS === */
+.signal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:24px}
+.signal-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;cursor:pointer;transition:all 0.2s;box-shadow:var(--shadow-sm)}
+.signal-card:hover{box-shadow:var(--shadow-hover);transform:translateY(-2px)}
+.signal-card.dominant{grid-column:span 2}
+.badge{display:inline-block;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:600;margin-bottom:8px}
+.badge.dominant{background:var(--accent-warm);color:var(--text-inverse)}
+.badge.recurring{background:var(--accent-blue);color:var(--text-inverse)}
+.badge.emerging{background:var(--accent-sage);color:var(--text-inverse)}
+.signal-card h3{font-size:15px;font-weight:600;margin-bottom:6px}
+.signal-card p{font-size:13px;color:var(--text-secondary);line-height:1.5}
+
+/* === EVENTS GRID & CARDS === */
+.events-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:24px}
+.event-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;cursor:pointer;transition:all 0.2s;box-shadow:var(--shadow-sm);border-left:3px solid var(--accent-lavender)}
+.event-card:hover{box-shadow:var(--shadow-hover);transform:translateY(-2px)}
+.event-date{font-size:11px;font-weight:600;color:var(--accent-lavender);margin-bottom:8px;letter-spacing:0.5px}
+.event-date span{margin-left:6px;color:var(--text-tertiary);font-weight:400}
+.event-card h4{font-size:15px;font-weight:600;margin-bottom:6px;color:var(--text-primary)}
+.event-card p{font-size:13px;color:var(--text-secondary);line-height:1.5}
+
+/* === IMPLICATION GRID & CARDS === */
+.impl-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:24px}
+.impl-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px}
+.impl-card .icon{font-size:24px;margin-bottom:8px}
+.impl-card h4{font-size:14px;font-weight:600;margin-bottom:6px}
+.impl-card p{font-size:13px;color:var(--text-secondary);line-height:1.5}
+
+/* === STATS ROW === */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
+.stat-card{background:var(--surface-muted);border-radius:8px;padding:16px;text-align:center}
+.stat-card .num{font-size:28px;font-weight:700;color:var(--accent-warm)}
+.stat-card .lbl{font-size:12px;color:var(--text-tertiary);margin-top:2px}
+
+/* === TAG CLOUD === */
+.tag-cloud{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.tag{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:6px 14px;font-size:13px;color:var(--text-secondary)}
+.tag:hover{background:var(--surface-hover);cursor:default}
+
+/* === WEEKLY FILTER BAR === */
+.filter-bottom{position:sticky;bottom:0;z-index:90;background:rgba(247,245,242,0.95);backdrop-filter:blur(10px);border-top:1px solid var(--border);padding:12px 0;display:flex;gap:6px;overflow-x:auto}
+.fchip{padding:6px 12px;border-radius:16px;border:1px solid var(--border);background:var(--surface);font-size:12px;color:var(--text-secondary);cursor:pointer;white-space:nowrap;transition:all 0.2s}
+.fchip:hover,.fchip.active{background:var(--text-primary);color:var(--text-inverse);border-color:var(--text-primary)}
+
+/* === DAY SECTION === */
+.day-section{margin-bottom:20px}
+.day-header{font-size:18px;font-weight:600;padding:12px 0 8px;border-bottom:2px solid var(--border-strong);margin-bottom:12px}
+
+/* === ARTICLE CARDS === */
+.article-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:10px;transition:all 0.2s;box-shadow:var(--shadow-sm)}
+.article-card:hover{box-shadow:var(--shadow-md)}
+.article-card.feature{border-left:3px solid var(--accent-lavender)}
+.cat-tag{display:inline-block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px}
+.article-card h4{font-size:15px;font-weight:600;margin-bottom:6px;color:var(--text-primary)}
+.article-card .body{font-size:13px;color:var(--text-secondary);line-height:1.5;margin-bottom:6px}
+.article-card .meta{font-size:11px;color:var(--text-quaternary)}
+.source-link{display:inline-block;margin-top:8px;font-size:12px;font-weight:600;color:var(--accent-blue);text-decoration:none}
+.source-link:hover{text-decoration:underline}
+
+/* === DRAWER === */
+.drawer-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(31,28,36,0.4);z-index:200;display:none}
+.drawer-overlay.active{display:block}
+.drawer-panel{position:fixed;top:0;right:0;width:520px;max-width:90vw;height:100%;background:var(--surface);z-index:201;transform:translateX(100%);transition:transform 0.3s;box-shadow:var(--drawer-shadow);overflow-y:auto}
+.drawer-panel.active{transform:translateX(0)}
+.drawer-header{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.drawer-header h3{font-size:18px;font-weight:600}
+.drawer-close{font-size:24px;background:none;border:none;cursor:pointer;color:var(--text-tertiary)}
+.drawer-section{padding:16px 24px;border-bottom:1px solid var(--border-subtle)}
+.ds-label{font-size:11px;font-weight:600;color:var(--text-tertiary);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px}
+.ds-content{font-size:14px;color:var(--text-secondary);line-height:1.6}
+.related-signal{transition:background 0.2s}
+.related-signal:hover{background:var(--surface-hover)}
+</style>
+</head>
+<body>
+<div class="container">
+  <!-- Tab Bar -->
+  <div class="tab-bar">
+    <button class="tab-btn active" data-tab="summary" onclick="switchTab('summary')">Market Intelligence</button>
+    <button class="tab-btn" data-tab="week1" onclick="switchTab('week1')">Week 1</button>
+    <button class="tab-btn" data-tab="week2" onclick="switchTab('week2')">Week 2</button>
+    <button class="tab-btn" data-tab="week3" onclick="switchTab('week3')">Week 3</button>
+    <button class="tab-btn" data-tab="week4" onclick="switchTab('week4')">Week 4</button>
+    <button class="tab-btn" data-tab="week5" onclick="switchTab('week5')">Week 5</button>
+  </div>
+
+  <!-- Summary Panel -->
+  <div id="summary-panel" class="panel active">
+    <div class="header-area">
+      <h1>Global Games Industry Monthly Hotspots Report</h1>
+      <div class="header-date">2026.06</div>
+      <div class="subtitle">Sourced from GamesIndustry.biz · Trusted Sources · Weekly Tracking</div>
+      <div class="counter-grid">
+        <div class="counter-card"><div class="number">139</div><div class="label">Stories</div></div>
+        <div class="counter-card"><div class="number">6</div><div class="label">Trend Signals</div></div>
+        <div class="counter-card"><div class="number">5</div><div class="label">Key Events</div></div>
+        <div class="counter-card"><div class="number">5</div><div class="label">Weeks Covered</div></div>
+      </div>
+    </div>
+
+    <!-- Executive Snapshot -->
+    <div class="exec-snapshot" id="exec-snapshot">
+      <div class="exec-badge">Executive Snapshot</div>
+      <div class="exec-title">Executive Snapshot · Key Findings</div>
+      <div class="exec-body"><p>June 2026 finds the games industry mired in structural adjustment: Xbox launched its "reset" strategy amid mass layoffs; GTA 6 challenged industry benchmarks at $79.99 all-digital pricing; hardware component crises forced across-the-board console price hikes. EA's $55 billion acquisition by a Saudi consortium raised independence concerns. AI adoption diverged sharply between companies—efficiency gains and creative risks coexisting. The unionization movements at Rockstar and Ubisoft signal growing developer awareness of labor rights.</p><p>These shifts indicate the industry is transitioning from the pandemic-era expansion to rational consolidation. Platforms, publishers, and developers alike must recalibrate strategic priorities amid ongoing uncertainty.</p></div>
+    </div>
+
+    <!-- Summary Navigation -->
+    <div class="summary-nav" id="summary-nav">
+      <div class="nav-item" onclick="scrollToSection('hero-signal')">
+        <div class="nav-icon">🔥</div>
+        <div class="nav-title">Core Trends<span class="nav-count">1</span></div>
+        <div class="nav-desc">Xbox strategic restructuring and ongoing layoffs; AI development applications sharply polarized; hardware price surge sweeping the industry</div>
+      </div>
+      <div class="nav-item" onclick="scrollToSection('key-events')">
+        <div class="nav-icon">📅</div>
+        <div class="nav-title">Key Events<span class="nav-count">5</span></div>
+        <div class="nav-desc">GTA 6 pricing shock, EA's $55B LBO, Sony cuts ~300 at Bungie, console price surge</div>
+      </div>
+      <div class="nav-item" onclick="scrollToSection('strategic-impl')">
+        <div class="nav-icon">🎯</div>
+        <div class="nav-title">Strategic Takeaways<span class="nav-count">7</span></div>
+        <div class="nav-desc">Multi-platform publishing defaulting, AI ethics and platform policy risks rising, pricing power redefined</div>
+      </div>
+      <div class="nav-item" onclick="scrollToSection('market-overview')">
+        <div class="nav-icon">📈</div>
+        <div class="nav-title">Market Overview<span class="nav-count">139</span></div>
+        <div class="nav-desc">139 stories covering June's full industry dynamics—6 trend signals, 5 key events, 7 strategic judgments</div>
+      </div>
+    </div>
+
+    <!-- Hero Signal + Key Signals -->
+    <div class="section-h" id="hero-signal">Trend Signals<span class="meta-tag">Structural Assessment</span></div>
+    <div class="signal-grid">
+      <div class="signal-card dominant" onclick="openDrawer('sig','sig_1')">
+  <span class="badge" style="background:var(--accent-warm);color:#fff">Dominant Trend</span>
+  <h3>Xbox Strategic Restructuring and Ongoing Industry Layoffs</h3>
+  <p>June brought massive Xbox upheaval: CEO Asha Sharma announced a 'reset' strategy prioritizing exclusive content and cost efficiency over high-end hardware; Xbox Game Studios head Craig Duncan and chief of staff Louise O'Connor both departed...</p>
+</div><div class="signal-card" onclick="openDrawer('sig','sig_2')">
+  <span class="badge" style="background:var(--accent-blue);color:#fff">Ongoing Trend</span>
+  <h3>AI Game Development: Controversy and Accelerating Divergence</h3>
+  <p>This month the AI debate sharply diverged: EA's senior leadership touted AI for bringing 'genuine creativity gains' and 'faster prototyping'; Crystal Dynamics admitted using generative AI for early prototypes but emphasized 'final content is human-created'. Yet a former Take-Two AI chief warned that 'generative AI is polluting the crea...</p>
+</div><div class="signal-card" onclick="openDrawer('sig','sig_3')">
+  <span class="badge" style="background:var(--accent-blue);color:#fff">Ongoing Trend</span>
+  <h3>Global Hardware Component Crisis Forces Console Price Surge</h3>
+  <p>Xbox announced global price hikes of $100–150 and cancelled the 2TB model; Valve revealed Steam Machine starts at $1,049 (far exceeding expectations), admitting 'original pricing is no longer viable'; Micron warned chip shortages will 'gradually improve' through 2028. Analysts note $1,000 may become the next...</p>
+</div><div class="signal-card" onclick="openDrawer('sig','sig_4')">
+  <span class="badge" style="background:var(--accent-blue);color:#fff">Ongoing Trend</span>
+  <h3>Game Pricing Paradigm Shift and Accelerated End of Physical Discs</h3>
+  <p>Rockstar confirmed GTA 6 at $79.99 standard and $99.99 ultimate, with physical editions containing download codes only. Six analysts collectively assessed whether this becomes industry standard: most believe only a top-tier IP like GTA can sustain $80 pricing, and blind price hikes will face consumer backlash. The Switch 2 has already pushed the U.S....</p>
+</div><div class="signal-card" onclick="openDrawer('sig','sig_5')">
+  <span class="badge" style="background:var(--accent-blue);color:#fff">Ongoing Trend</span>
+  <h3>Mega-Acquisitions and New Investment Funds Emerging in Parallel</h3>
+  <p>EA's $55 billion takeover by a Saudi PIF-led consortium is nearing completion (a record-breaking LBO), with JPMorgan providing over $20 billion in debt financing. Analysis suggests massive debt will force EA to cut reinvestment, potentially divesting non-core IPs like The Sims. Meanwhile, Griffin Gaming Partn...</p>
+</div><div class="signal-card" onclick="openDrawer('sig','sig_6')">
+  <span class="badge" style="background:var(--accent-sage);color:#fff">Emerging Signal</span>
+  <h3>Developer Unionization and Labor Rights Gaining Momentum</h3>
+  <p>Rockstar staff formed an independent union; Ubisoft Barcelona employees went on strike over a 51-person layoff plan, demanding no further mass layoffs for five years; the CWA publicly opposed Xbox layoffs, stating employees are not 'disposable'. Obsidian faces a class-action lawsuit alleging systematic wage and hour violations, while UK labor...</p>
+</div>
+    </div>
+
+    <!-- Key Events -->
+    <div class="section-h" id="key-events">Key Events<span class="meta-tag">5 Critical Nodes This Month</span></div>
+    <div class="events-grid">
+      <div class="event-card" onclick="openDrawer('evt','evt_1')">
+  <div class="event-date">06-25<span>Thu</span></div>
+  <h4>GTA 6 Priced at $79.99 with All-Digital Release</h4>
+  <p>Rockstar announced GTA 6 standard edition at $79.99, ultimate at $99.99USD, with physical editions containing download codes only—no disc. Analysts view this as setting a new price ceiling for AAA games, but not a universal standard for all titles. Take-Two already derives 97% of revenue from digital channels...</p>
+</div><div class="event-card" onclick="openDrawer('evt','evt_2')">
+  <div class="event-date">06-10<span>Wed</span></div>
+  <h4>EA $55 Billion Record-Breaking LBO Nearing Completion</h4>
+  <p>A consortium led by Saudi PIF (to hold 93.4%), Silver Lake, and Affinity Partners is acquiring EA for $55 billion, expected to close by end of June. JPMorgan is providing over $20 billion in debt financing. Analysts note the massive debt load will force EA to reduce rein...</p>
+</div><div class="event-card" onclick="openDrawer('evt','evt_3')">
+  <div class="event-date">06-26<span>Fri</span></div>
+  <h4>Sony Cuts 292 Bungie Staff, Halts Destiny 2 Development</h4>
+  <p>PlayStation confirmed cutting 292 Bungie staff (affecting most of the Destiny team) while halting Destiny 2 development. Marathon remains in development. Sony has written down $765 million since acquiring Bungie for $3.6 billion in 2022. Mean...</p>
+</div><div class="event-card" onclick="openDrawer('evt','evt_4')">
+  <div class="event-date">06-25<span>Thu</span></div>
+  <h4>Xbox Consoles Hike Prices Globally Amid Component Crisis</h4>
+  <p>Microsoft announced Xbox Series prices rising by $100–150 globally, with the 2TB model cancelled. The company cited memory and storage costs having risen 2.5x, expected to double again by fall 2027. Steam Machine (starting at $1,049) and Apple Mac/iPad also...</p>
+</div><div class="event-card" onclick="openDrawer('evt','evt_5')">
+  <div class="event-date">06-18<span>Thu</span></div>
+  <h4>Unreal Engine 6 and UE 5.8 Unveiled; UEFN Paid Creators Over $1 Billion</h4>
+  <p>Epic unveiled Unreal Engine 6 (planned for late 2027 early access) and UE 5.8 at State of Unreal 2026. UE6 will support Verse programming, cross-game content interoperability, and MCP AI plug-ins. UE 5.8 is the last major version...</p>
+</div>
+    </div>
+
+    <!-- Strategic Implications -->
+    <div class="section-h" id="strategic-impl">Strategic Lens<span class="meta-tag">7 Core Judgments This Month</span></div>
+    <div class="impl-grid">
+      <div class="impl-card">
+  <div class="icon">🎮</div>
+  <h4>Takeaways from Xbox Contraction</h4>
+  <p>Xbox's strategic pivot shows that under the dual pressure of soaring hardware costs and acquisition burdens, platform holders must focus on their core strengths. Developers should reduce dependence on single platforms and actively pursue multi-platform publishing.</p>
+</div><div class="impl-card">
+  <div class="icon">💰</div>
+  <h4>Pricing Power Redefined</h4>
+  <p>GTA 6's $80 pricing and the all-digital trend grant publishers unprecedented pricing power, yet consumers have limited price elasticity for non-top-tier IPs—blindly following price hikes may trigger sales backlash.</p>
+</div><div class="impl-card">
+  <div class="icon">🏭</div>
+  <h4>Layoffs: The New Normal</h4>
+  <p>Continued layoffs and studio closures indicate the industry is purging pandemic-era overexpansion. Developers should factor career stability into employment decisions; studios need to control burn rate and build diversified revenue streams.</p>
+</div><div class="impl-card">
+  <div class="icon">🤖</div>
+  <h4>AI: The Double-Edged Sword</h4>
+  <p>The diametrically opposed stances on AI from EA and former Take-Two executives show that AI is not merely a technology issue—it is a matter of creative ethics and company culture. Teams without clear AI policies will face talent attrition and player trust crises.</p>
+</div><div class="impl-card">
+  <div class="icon">📦</div>
+  <h4>Long-Term Supply Chain Threat</h4>
+  <p>Chip shortages are projected to persist through 2028, meaning next-gen consoles could start at $1,000. Platform holders must proactively invest in cloud gaming, subscriptions, and hardware leasing as alternatives.</p>
+</div><div class="impl-card">
+  <div class="icon">🌍</div>
+  <h4>Regulation and Digital Rights</h4>
+  <p>The EU's push for game shutdown conduct codes, California's Digital Games Preservation Act, and PlayStation removing previously purchased content again—digital ownership is moving from the fringes to the core of legislation. Publishers need to reassess their digital asset strategies.</p>
+</div><div class="impl-card">
+  <div class="icon">🔄</div>
+  <h4>Investment Polarization Intensifies</h4>
+  <p>EA's acquisition by Saudi PIF and TinyBuild securing Griffin investment happening simultaneously demonstrates capital concentrating at both ends—industry titans and premium indie IPs—while mid-tier studios face the toughest funding environment and must find new differentiation.</p>
+</div>
+    </div>
+
+    <!-- Market Overview -->
+    <div class="section-h" id="market-overview">Market Overview<span class="meta-tag">Data Snapshot</span></div>
+    <div class="stats-row">
+      <div class="stat-card"><div class="num">139</div><div class="lbl">Articles</div></div>
+      <div class="stat-card"><div class="num">6</div><div class="lbl">Trend Signals</div></div>
+      <div class="stat-card"><div class="num">5</div><div class="lbl">Key Events</div></div>
+      <div class="stat-card"><div class="num">8</div><div class="lbl">Coverage</div></div>
+    </div>
+
+    <!-- Tag Clouds -->
+    <div class="section-h">Most Mentioned Companies</div>
+    <div class="tag-cloud">
+      <span class="tag">Microsoft</span><span class="tag">Xbox</span><span class="tag">Sony</span><span class="tag">Nintendo</span><span class="tag">EA</span><span class="tag">Rockstar</span><span class="tag">Valve</span><span class="tag">Epic Games</span><span class="tag">Ubisoft</span><span class="tag">Take-Two</span><span class="tag">CD Projekt</span><span class="tag">Bungie</span><span class="tag">Tencent</span><span class="tag">Atari</span><span class="tag">Crytek</span><span class="tag">Frontier Developments</span><span class="tag">Kabam</span><span class="tag">Obsidian</span><span class="tag">FromSoftware</span><span class="tag">Bandai Namco</span><span class="tag">Jagex</span><span class="tag">PIF</span><span class="tag">Griffin Gaming Partners</span><span class="tag">Denmu</span><span class="tag">Vgames</span><span class="tag">TinyBuild</span>
+    </div>
+
+    <div class="section-h">Top Keywords</div>
+    <div class="tag-cloud">
+      <span class="tag">AI</span><span class="tag">Layoffs</span><span class="tag">Union</span><span class="tag">Strike</span><span class="tag">M&A</span><span class="tag">Investment</span><span class="tag">Leveraged Buyout</span><span class="tag">Xbox Reset</span><span class="tag">Hardware Price Hike</span><span class="tag">Component Crisis</span><span class="tag">Chip Shortage</span><span class="tag">GTA 6</span><span class="tag">All-Digital</span><span class="tag">Physical Games</span><span class="tag">Games as a Service</span><span class="tag">Destiny 2</span><span class="tag">Steam Machine</span><span class="tag">Unreal Engine 6</span><span class="tag">Steam</span><span class="tag">Switch 2</span><span class="tag">Cloud Gaming</span><span class="tag">Generative AI</span><span class="tag">Platform Policy</span><span class="tag">Digital Rights</span><span class="tag">Regulation</span><span class="tag">EU</span><span class="tag">Saudi PIF</span><span class="tag">Finance</span><span class="tag">Market Data</span><span class="tag">Exclusivity</span><span class="tag">Indie Publishing</span>
+    </div>
+  </div>
+
+  <!-- Weekly Panels -->
+  <div id="week1" class="panel">
+    <div class="day-section"><div class="day-header">June 1</div><div class="article-card" data-cat="platform">
+  <div class="cat-tag" style="color:#8A7FA0">Platform & Policy</div>
+  <a href="https://www.gamesindustry.biz/the-california-state-assembly-passes-ab-1921-stop-killing-games-protect-our-games-act" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>California Assembly Passes Game Shutdown Protection Bill</h4>
+  </a>
+  <p class="body">The California legislature passed AB 1921, restricting publishers from arbitrarily shutting down online game services—a new legal safeguard for player rights.</p>
+  <div class="meta">June 1 · News</div>
+  <a href="https://www.gamesindustry.biz/the-california-state-assembly-passes-ab-1921-stop-killing-games-protect-our-games-act" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div><div class="article-card" data-cat="hr">
+  <div class="cat-tag" style="color:#A8726D">HR & Layoffs</div>
+  <a href="https://www.gamesindustry.biz/tekken-8-director-kohei-ikeda-leave-bandai-namco-just-months-after-katsuhiro-haradas-exit" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>Tekken 8 Director Departs, Bandai Namco Loses Another Key Producer</h4>
+  </a>
+  <p class="body">Following Katsuhiro Harada’s departure, Tekken 8 director Kohei Ikeda also announced his exit from Bandai Namco, putting the fighting flagship at risk of a talent gap.</p>
+  <div class="meta">June 1 · News</div>
+  <a href="https://www.gamesindustry.biz/tekken-8-director-kohei-ikeda-leave-bandai-namco-just-months-after-katsuhiro-haradas-exit" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div><div class="article-card feature" data-cat="game">
+  <div class="cat-tag" style="color:#B89C5A">Publishing</div>
+  <a href="https://www.gamesindustry.biz/these-sports-games-that-were-loved-and-revered-just-went-away-how-a-group-of-ex-ea-devs-are-launching-a-new-nba-game" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>Former EA Devs Form New Team to Revive NBA Basketball Games</h4>
+  </a>
+  <p class="body">A group of former EA veterans behind the classic NBA Live series have branched out, aiming to fill the basketball game gap beyond the 2K franchise.</p>
+  <div class="meta">June 1 · Feature</div>
+  <a href="https://www.gamesindustry.biz/these-sports-games-that-were-loved-and-revered-just-went-away-how-a-group-of-ex-ea-devs-are-launching-a-new-nba-game" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div><div class="article-card" data-cat="mna">
+  <div class="cat-tag" style="color:#5A7A91">M&A & Partnerships</div>
+  <a href="https://www.gamesindustry.biz/atari-acquires-crossy-road-developer-hipster-whale" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>Atari Acquires Casual Studio Hipster Whale</h4>
+  </a>
+  <p class="body">The Australian casual studio that took the world by storm with Crossy Road has been acquired by Atari, adding another title to its classic IP portfolio.</p>
+  <div class="meta">June 1 · News</div>
+  <a href="https://www.gamesindustry.biz/atari-acquires-crossy-road-developer-hipster-whale" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div><div class="article-card feature" data-cat="hr">
+  <div class="cat-tag" style="color:#A8726D">HR & Layoffs</div>
+  <a href="https://www.gamesindustry.biz/rockstar-vs-the-independent-workers-union-of-great-britain-a-timeline-of-events-so-far" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>Rockstar Union Case Timeline: From Dispute to Courtroom</h4>
+  </a>
+  <p class="body">Mapping out the labor dispute between Rockstar and the Independent Workers’ Union of Great Britain, offering a panoramic view of this protracted battle.</p>
+  <div class="meta">June 1 · Feature</div>
+  <a href="https://www.gamesindustry.biz/rockstar-vs-the-independent-workers-union-of-great-britain-a-timeline-of-events-so-far" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div><div class="article-card" data-cat="hr">
+  <div class="cat-tag" style="color:#A8726D">HR & Layoffs</div>
+  <a href="https://www.gamesindustry.biz/rockstar-employees-form-union-amid-ongoing-legal-claims" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>Rockstar Staff Form Union Amid Lawsuits</h4>
+  </a>
+  <p class="body">Against the backdrop of multiple legal claims, Rockstar employees have spontaneously formed a union—adding another landmark case to the labor movement in Western game development.</p>
+  <div class="meta">June 1 · News</div>
+  <a href="https://www.gamesindustry.biz/rockstar-employees-form-union-amid-ongoing-legal-claims" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div><div class="article-card" data-cat="game">
+  <div class="cat-tag" style="color:#B89C5A">Publishing</div>
+  <a href="https://www.gamesindustry.biz/cd-projekt-begins-most-intensive-phase-of-witcher-4-expands-team-to-over-500-devs" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>The Witcher 4 Enters Full Production, CDPR Team Exceeds 500</h4>
+  </a>
+  <p class="body">CD Projekt announced The Witcher 4 has entered its most intensive development phase, expanding to over 500 developers in an effort to redeem the reputational damage from Cyberpunk 2077.</p>
+  <div class="meta">June 1 · News</div>
+  <a href="https://www.gamesindustry.biz/cd-projekt-begins-most-intensive-phase-of-witcher-4-expands-team-to-over-500-devs" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div><div class="article-card" data-cat="game">
+  <div class="cat-tag" style="color:#B89C5A">Publishing</div>
+  <a href="https://www.gamesindustry.biz/fable-delayed-to-february-2027" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>Fable Remaster Delayed to February 2027</h4>
+  </a>
+  <p class="body">Playground Games' Xbox-exclusive RPG Fable has been delayed, further crowding the early 2027 release schedule.</p>
+  <div class="meta">June 1 · News</div>
+  <a href="https://www.gamesindustry.biz/fable-delayed-to-february-2027" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div></div><div class="day-section"><div class="day-header">June 2</div><div class="article-card feature" data-cat="tech">
+  <div class="cat-tag" style="color:#5A7A91">Tech & AI</div>
+  <a href="https://www.gamesindustry.biz/the-problem-with-online-toxicity-thats-something-that-we-can-solve-today-the-ai-system-that-promises-to-detect-signs-of-grooming" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>AI System Claims Real-Time Detection of Grooming in Games</h4>
+  </a>
+  <p class="body">A new AI tool claims it can instantly flag grooming signs in voice and text chat, offering an automated solution for platforms to tackle online toxicity.</p>
+  <div class="meta">June 2 · Feature</div>
+  <a href="https://www.gamesindustry.biz/the-problem-with-online-toxicity-thats-something-that-we-can-solve-today-the-ai-system-that-promises-to-detect-signs-of-grooming" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div><div class="article-card" data-cat="finance">
+  <div class="cat-tag" style="color:#7A9E7D">Financial Data</div>
+  <a href="https://www.gamesindustry.biz/playstation-first-party-sales-see-modest-rebound-after-half-decade-decline" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>PlayStation First-Party Sales See Modest Rebound After Half-Decade Decline</h4>
+  </a>
+  <p class="body">Sony's owned IPs are showing signs of bottoming out after a five-year sales decline, though a full recovery remains distant.</p>
+  <div class="meta">June 2 · News</div>
+  <a href="https://www.gamesindustry.biz/playstation-first-party-sales-see-modest-rebound-after-half-decade-decline" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div><div class="article-card" data-cat="hotspot">
+  <div class="cat-tag" style="color:#B0855A">Hotspots</div>
+  <a href="https://www.gamesindustry.biz/nordic-game-attendance-rises-by-6-in-2026" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>Nordic Game 2026 Attendance Up 6%</h4>
+  </a>
+  <p class="body">Nordic Game 2026 saw record attendance, with European mid-size game conferences heating up again—reflecting the vibrancy of regional developer communities.</p>
+  <div class="meta">June 2 · News</div>
+  <a href="https://www.gamesindustry.biz/nordic-game-attendance-rises-by-6-in-2026" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div><div class="article-card" data-cat="finance">
+  <div class="cat-tag" style="color:#7A9E7D">Financial Data</div>
+  <a href="https://www.gamesindustry.biz/european-mobile-games-sector-generates-753bn-globally-in-2025" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>European Mobile Game Sector Generated €7.53 Billion Globally in 2025</h4>
+  </a>
+  <p class="body">European mobile game companies generated €7.53 billion in global revenue, highlighting Europe's commercial strength in the mobile sector.</p>
+  <div class="meta">June 2 · News</div>
+  <a href="https://www.gamesindustry.biz/european-mobile-games-sector-generates-753bn-globally-in-2025" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div><div class="article-card feature" data-cat="opinion">
+  <div class="cat-tag" style="color:#D4A574">Analysis</div>
+  <a href="https://www.gamesindustry.biz/analyst-call-of-dutys-withdrawal-from-last-gen-consoles-means-its-selling-into-the-smallest-install-base-since-2017" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>Call of Duty Withdrawing from Last-Gen Consoles, Smallest Addressable Base Since 2017</h4>
+  </a>
+  <p class="body">Analysts note that with Call of Duty fully withdrawing from last-gen consoles, its addressable install base has dropped to the lowest level since 2017.</p>
+  <div class="meta">June 2 · Feature</div>
+  <a href="https://www.gamesindustry.biz/analyst-call-of-dutys-withdrawal-from-last-gen-consoles-means-its-selling-into-the-smallest-install-base-since-2017" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div><div class="article-card" data-cat="finance">
+  <div class="cat-tag" style="color:#7A9E7D">Financial Data</div>
+  <a href="https://www.gamesindustry.biz/new-zealand-games-sector-hits-1bn-revenue-two-years-earlier-than-anticipated" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>New Zealand Game Sector Hits $1 Billion Revenue Two Years Ahead of Target</h4>
+  </a>
+  <p class="body">New Zealand's games industry revenue surpassed the $1 billion mark two full years ahead of official projections, with regional growth momentum exceeding expectations.</p>
+  <div class="meta">June 2 · News</div>
+  <a href="https://www.gamesindustry.biz/new-zealand-games-sector-hits-1bn-revenue-two-years-earlier-than-anticipated" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div></div><div class="day-section"><div class="day-header">June 3</div><div class="article-card" data-cat="game">
+  <div class="cat-tag" style="color:#B89C5A">Publishing</div>
+  <a href="https://www.gamesindustry.biz/vampire-survivors-poncle-is-expanding-into-japan-and-italy" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>Vampire Survivors Developer Expands into Japan and Italy</h4>
+  </a>
+  <p class="body">Poncle, the studio that rose to prominence with the phenomenon Vampire Survivors, has chosen to establish branches in Japan and Italy to accelerate global expansion.</p>
+  <div class="meta">June 3 · News</div>
+  <a href="https://www.gamesindustry.biz/vampire-survivors-poncle-is-expanding-into-japan-and-italy" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div><div class="article-card" data-cat="hr">
+  <div class="cat-tag" style="color:#A8726D">HR & Layoffs</div>
+  <a href="https://www.gamesindustry.biz/pubg-creator-announces-studio-restructure-stating-i-have-reached-the-limits-of-how-far-i-can-fund-this-journey" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>PUBG Creator Reaches Personal Funding Limit, Announces Studio Restructure</h4>
+  </a>
+  <p class="body">PUBG creator Brendan Greene admitted personal funds are no longer sustainable, forcing his studio into a major structural overhaul.</p>
+  <div class="meta">June 3 · News</div>
+  <a href="https://www.gamesindustry.biz/pubg-creator-announces-studio-restructure-stating-i-have-reached-the-limits-of-how-far-i-can-fund-this-journey" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div><div class="article-card feature" data-cat="opinion">
+  <div class="cat-tag" style="color:#D4A574">Analysis</div>
+  <a href="https://www.gamesindustry.biz/nobodys-making-games-for-the-retired-people-the-growing-yet-underserved-market-for-grey-gamers" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>Silver-Haired Gamer Market Growing, Yet Few Games Are Designed for Them</h4>
+  </a>
+  <p class="body">Retirees’ spending power and time in games are both rising, yet developers remain blind to this demographic’s needs, leaving a glaring product gap.</p>
+  <div class="meta">June 3 · Feature</div>
+  <a href="https://www.gamesindustry.biz/nobodys-making-games-for-the-retired-people-the-growing-yet-underserved-market-for-grey-gamers" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div><div class="article-card" data-cat="hotspot">
+  <div class="cat-tag" style="color:#B0855A">Hotspots</div>
+  <a href="https://www.gamesindustry.biz/cyberpunk-2077-and-blue-prince-among-winners-of-2026-apple-design-awards" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>Cyberpunk 2077 and Blue Prince Win 2026 Apple Design Awards</h4>
+  </a>
+  <p class="body">The Apple Design Awards 2026 were announced, with CDPR’s open-world epic and puzzle newcomer Blue Prince sharing the podium.</p>
+  <div class="meta">June 3 · News</div>
+  <a href="https://www.gamesindustry.biz/cyberpunk-2077-and-blue-prince-among-winners-of-2026-apple-design-awards" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div><div class="article-card" data-cat="finance">
+  <div class="cat-tag" style="color:#7A9E7D">Financial Data</div>
+  <a href="https://www.gamesindustry.biz/esa-67-of-americans-played-video-games-for-more-than-an-hour-in-2025" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>ESA: Video Games Are Now America’s Most Mainstream Entertainment</h4>
+  </a>
+  <p class="body">The Entertainment Software Association released annual data showing over two-thirds of Americans gamed for more than an hour last year—video games are now ubiquitous in American culture.</p>
+  <div class="meta">June 3 · News</div>
+  <a href="https://www.gamesindustry.biz/esa-67-of-americans-played-video-games-for-more-than-an-hour-in-2025" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div><div class="article-card" data-cat="hotspot">
+  <div class="cat-tag" style="color:#B0855A">Hotspots</div>
+  <a href="https://www.gamesindustry.biz/sonys-summer-state-of-play-showcase-was-big-on-god-of-war-wolverine-gore-and-gta-dodging-release-dates" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>Sony Summer Showcase Focuses on God of War & Wolverine, Avoids GTA 6 Date</h4>
+  </a>
+  <p class="body">State of Play brought updates on the God of War sequel and Wolverine, but the industry’s most anticipated detail—the GTA 6 release date—was sidestepped.</p>
+  <div class="meta">June 3 · News</div>
+  <a href="https://www.gamesindustry.biz/sonys-summer-state-of-play-showcase-was-big-on-god-of-war-wolverine-gore-and-gta-dodging-release-dates" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div></div><div class="day-section"><div class="day-header">June 4</div><div class="article-card" data-cat="finance">
+  <div class="cat-tag" style="color:#7A9E7D">Financial Data</div>
+  <a href="https://www.gamesindustry.biz/asia-and-mena-games-market-revenue-predicted-to-grow-165-to-over-103bn-by-2030" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>Asian & MENA Game Markets Could Surpass $103 Billion by 2030</h4>
+  </a>
+  <p class="body">The Asian and MENA game markets are projected to reach $103 billion by 2030, growing at 16.5% CAGR—leading the world in pace.</p>
+  <div class="meta">June 4 · News</div>
+  <a href="https://www.gamesindustry.biz/asia-and-mena-games-market-revenue-predicted-to-grow-165-to-over-103bn-by-2030" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div><div class="article-card" data-cat="game">
+  <div class="cat-tag" style="color:#B89C5A">Publishing</div>
+  <a href="https://www.gamesindustry.biz/mgm-and-amazon-game-studios-to-publish-future-io-interactive-james-bond-titles" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>MGM and Amazon Games to Co-Publish IO Interactive’s Next 007 Title</h4>
+  </a>
+  <p class="body">The James Bond game publishing rights have landed with MGM and Amazon Games Studios, allowing IO Interactive to tap the resources of both entertainment giants.</p>
+  <div class="meta">June 4 · News</div>
+  <a href="https://www.gamesindustry.biz/mgm-and-amazon-game-studios-to-publish-future-io-interactive-james-bond-titles" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div><div class="article-card feature" data-cat="opinion">
+  <div class="cat-tag" style="color:#D4A574">Analysis</div>
+  <a href="https://www.gamesindustry.biz/indie-titles-now-routinely-produce-launches-with-aaa-level-concurrent-player-counts-how-to-prepare-in-case-of-viral-success" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>Indie Launches Now Rival AAA in Concurrent Player Numbers</h4>
+  </a>
+  <p class="body">More and more indie titles are hitting millions of concurrent players at launch, making server and operations preparation before going viral a new challenge.</p>
+  <div class="meta">June 4 · Feature</div>
+  <a href="https://www.gamesindustry.biz/indie-titles-now-routinely-produce-launches-with-aaa-level-concurrent-player-counts-how-to-prepare-in-case-of-viral-success" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div></div><div class="filter-bottom">
+  <span class="fchip active" data-filter="all" onclick="applyFilter('week1','all')">All</span>
+  <span class="fchip" data-filter="hotspot" onclick="applyFilter('week1','hotspot')">Hotspots</span>
+  <span class="fchip" data-filter="mna" onclick="applyFilter('week1','mna')">M&A & Partnerships</span>
+  <span class="fchip" data-filter="finance" onclick="applyFilter('week1','finance')">Financial Data</span>
+  <span class="fchip" data-filter="hr" onclick="applyFilter('week1','hr')">HR & Layoffs</span>
+  <span class="fchip" data-filter="platform" onclick="applyFilter('week1','platform')">Platform & Policy</span>
+  <span class="fchip" data-filter="tech" onclick="applyFilter('week1','tech')">Tech & AI</span>
+  <span class="fchip" data-filter="game" onclick="applyFilter('week1','game')">Publishing</span>
+  <span class="fchip" data-filter="opinion" onclick="applyFilter('week1','opinion')">Analysis</span>
+</div>
+  </div>
+  <div id="week2" class="panel">
+    <div class="day-section"><div class="day-header">June 5</div><div class="article-card" data-cat="game">
+  <div class="cat-tag" style="color:#B89C5A">Publishing</div>
+  <a href="https://www.gamesindustry.biz/platinum-is-making-a-triple-a-ninja-turtles-game-because-theyre-huge-fans-of-the-ip" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>PlatinumGames Reveals TMNT Passion, Developing New AAA Title</h4>
+  </a>
+  <p class="body">PlatinumGames announced it is developing a high-production Ninja Turtles game, driven by the team’s passion for the original IP.</p>
+  <div class="meta">June 5 · News</div>
+  <a href="https://www.gamesindustry.biz/platinum-is-making-a-triple-a-ninja-turtles-game-because-theyre-huge-fans-of-the-ip" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div><div class="article-card" data-cat="tech">
+  <div class="cat-tag" style="color:#5A7A91">Tech & AI</div>
+  <a href="https://www.gamesindustry.biz/we-have-secured-our-components-for-this-year-nex-playground-hopes-to-avoid-any-further-ai-related-price-rises" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>Nex Playground Locks In Components for Full Year to Offset AI-Powered Price Hikes</h4>
+  </a>
+  <p class="body">Family console Nex Playground is stockpiling components early to hedge against AI-driven chip price hikes, trying to stabilize retail prices.</p>
+  <div class="meta">June 5 · News</div>
+  <a href="https://www.gamesindustry.biz/we-have-secured-our-components-for-this-year-nex-playground-hopes-to-avoid-any-further-ai-related-price-rises" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div><div class="article-card" data-cat="hr">
+  <div class="cat-tag" style="color:#A8726D">HR & Layoffs</div>
+  <a href="https://www.gamesindustry.biz/merge-mansion-dev-metacore-lays-off-159-employees-closes-operations-in-germany-and-sweden" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>Metacore Lays Off 159, Closes German and Swedish Studios</h4>
+  </a>
+  <p class="body">Merge Mansion developer Metacore is undergoing a major contraction, cutting nearly 160 people and completely withdrawing from the German and Swedish markets.</p>
+  <div class="meta">June 5 · News</div>
+  <a href="https://www.gamesindustry.biz/merge-mansion-dev-metacore-lays-off-159-employees-closes-operations-in-germany-and-sweden" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div><div class="article-card" data-cat="opinion">
+  <div class="cat-tag" style="color:#D4A574">Analysis</div>
+  <a href="https://www.gamesindustry.biz/asha-sharma-commits-to-resetting-xbox-prioritising-exclusivity-and-addressing-ai-in-new-strategy" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>New Xbox Chief Vows to Reset Business, Prioritize Exclusives and AI</h4>
+  </a>
+  <p class="body">In her first public remarks since taking office, Asha Sharma outlined a strategy where Xbox will pursue exclusive games and AI applications as twin pillars, attempting to reverse both sales and reputational decline.</p>
+  <div class="meta">June 5 · News</div>
+  <a href="https://www.gamesindustry.biz/asha-sharma-commits-to-resetting-xbox-prioritising-exclusivity-and-addressing-ai-in-new-strategy" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div><div class="article-card feature" data-cat="opinion">
+  <div class="cat-tag" style="color:#D4A574">Analysis</div>
+  <a href="https://www.gamesindustry.biz/september-becomes-a-pile-up-as-publishers-swerve-to-avoid-gta-6-opinion" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>Publishers Pile Up September to Dodge GTA 6 Release Window</h4>
+  </a>
+  <p class="body">Commentary notes that major publishers are shifting release dates forward or backward to avoid the GTA 6 shockwave, creating the odd phenomenon of both pile-ups and gaps in September.</p>
+  <div class="meta">June 5 · Feature</div>
+  <a href="https://www.gamesindustry.biz/september-becomes-a-pile-up-as-publishers-swerve-to-avoid-gta-6-opinion" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div><div class="article-card" data-cat="mna">
+  <div class="cat-tag" style="color:#5A7A91">M&A & Partnerships</div>
+  <a href="https://www.gamesindustry.biz/were-always-on-the-hunt-for-new-content-secret-mode-on-the-surprise-acquisition-of-chained-together" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>Secret Mode Acquires Chained Together, Says Always Seeking New Content</h4>
+  </a>
+  <p class="body">Publisher Secret Mode has acquired the hit co-op platformer Chained Together, further enriching its indie game lineup.</p>
+  <div class="meta">June 5 · News</div>
+  <a href="https://www.gamesindustry.biz/were-always-on-the-hunt-for-new-content-secret-mode-on-the-surprise-acquisition-of-chained-together" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div><div class="article-card" data-cat="hr">
+  <div class="cat-tag" style="color:#A8726D">HR & Layoffs</div>
+  <a href="https://www.gamesindustry.biz/vr-developer-vertigo-games-shutters-amsterdam-studio" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>Vertigo Games Closes Amsterdam Office</h4>
+  </a>
+  <p class="body">Prominent VR developer Vertigo Games is closing its Amsterdam office; the VR sector’s contraction continues.</p>
+  <div class="meta">June 5 · News</div>
+  <a href="https://www.gamesindustry.biz/vr-developer-vertigo-games-shutters-amsterdam-studio" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div><div class="article-card" data-cat="finance">
+  <div class="cat-tag" style="color:#7A9E7D">Financial Data</div>
+  <a href="https://www.gamesindustry.biz/switch-2-sales-drop-87-in-japan-following-surge-ahead-of-cost-revisions" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>Japan Switch 2 Sales Spike Before Policy Change, Then Plunge 87%</h4>
+  </a>
+  <p class="body">As the Japanese government is about to cancel some game console subsidies, Switch 2 saw a buying frenzy last week and then quickly returned to normal levels this week.</p>
+  <div class="meta">June 5 · News</div>
+  <a href="https://www.gamesindustry.biz/switch-2-sales-drop-87-in-japan-following-surge-ahead-of-cost-revisions" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div></div><div class="day-section"><div class="day-header">June 6</div><div class="article-card feature" data-cat="opinion">
+  <div class="cat-tag" style="color:#D4A574">Analysis</div>
+  <a href="https://www.gamesindustry.biz/the-summer-game-fest-showcase-showed-japans-top-game-makers-racing-ever-further-ahead-of-the-west-opinion" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>Summer Game Fest Shows Japanese Devs Widening Gap Over the West</h4>
+  </a>
+  <p class="body">Commentary suggests Japanese titles at SGF 2026 demonstrated stronger creative and technical integration, with Western peers appearing to fall behind.</p>
+  <div class="meta">June 6 · Feature</div>
+  <a href="https://www.gamesindustry.biz/the-summer-game-fest-showcase-showed-japans-top-game-makers-racing-ever-further-ahead-of-the-west-opinion" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div><div class="article-card" data-cat="game">
+  <div class="cat-tag" style="color:#B89C5A">Publishing</div>
+  <a href="https://www.gamesindustry.biz/007-first-light-officially-sells-27-million-copies-probably-at-three-million" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>007 First Light Announces 2.7 Million Sold, Actual May Be Near 3 Million</h4>
+  </a>
+  <p class="body">IO Interactive’s James Bond title officially reported 2.7 million, but internal estimates approach 3 million—a better-than-expected start.</p>
+  <div class="meta">June 6 · News</div>
+  <a href="https://www.gamesindustry.biz/007-first-light-officially-sells-27-million-copies-probably-at-three-million" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div></div><div class="day-section"><div class="day-header">June 8</div><div class="article-card" data-cat="platform">
+  <div class="cat-tag" style="color:#8A7FA0">Platform & Policy</div>
+  <a href="https://www.gamesindustry.biz/roblox-partners-with-superawesome-to-bring-brand-safe-advertising-to-under-13s" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>Roblox Partners with SuperAwesome for Brand-Safe Ads to Under-13 Users</h4>
+  </a>
+  <p class="body">Roblox introduced child-compliant ad tech, attempting to carve out new brand monetization space in its underage user traffic—once again putting the safety-commerce boundary under scrutiny.</p>
+  <div class="meta">June 8 · News</div>
+  <a href="https://www.gamesindustry.biz/roblox-partners-with-superawesome-to-bring-brand-safe-advertising-to-under-13s" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div><div class="article-card" data-cat="game">
+  <div class="cat-tag" style="color:#B89C5A">Publishing</div>
+  <a href="https://www.gamesindustry.biz/xbox-explains-new-exclusives-policy-players-can-expect-a-reliable-pipeline-of-exclusive-titles-in-service-of-turning-around-the-business" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>Xbox Explains New Exclusives Policy: A Reliable Pipeline of Exclusive Titles</h4>
+  </a>
+  <p class="body">Microsoft further detailed its exclusives strategy, committing to a steady cadence of Xbox exclusive releases to rebuild player trust and platform appeal.</p>
+  <div class="meta">June 8 · News</div>
+  <a href="https://www.gamesindustry.biz/xbox-explains-new-exclusives-policy-players-can-expect-a-reliable-pipeline-of-exclusive-titles-in-service-of-turning-around-the-business" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div><div class="article-card feature" data-cat="game">
+  <div class="cat-tag" style="color:#B89C5A">Publishing</div>
+  <a href="https://www.gamesindustry.biz/after-a-stint-on-warzone-toys-for-bob-is-thrilled-to-be-back-on-spyro-we-were-moving-away-from-the-types-of-games-that-are-near-and-dear-to-our-hearts" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>Toys for Bob Thrilled to Return to Spyro After Warzone Stint</h4>
+  </a>
+  <p class="body">Toys for Bob, previously forced to work on Call of Duty, is returning to its passion—the Spyro remaster series is the direction the team truly loves.</p>
+  <div class="meta">June 8 · Feature</div>
+  <a href="https://www.gamesindustry.biz/after-a-stint-on-warzone-toys-for-bob-is-thrilled-to-be-back-on-spyro-we-were-moving-away-from-the-types-of-games-that-are-near-and-dear-to-our-hearts" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div><div class="article-card" data-cat="platform">
+  <div class="cat-tag" style="color:#8A7FA0">Platform & Policy</div>
+  <a href="https://www.gamesindustry.biz/nintendo-of-europe-agrees-to-pay-35m-fine-for-joy-con-drift-defects" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>Nintendo of Europe to Pay €35 Million Fine for Joy-Con Drift Defects</h4>
+  </a>
+  <p class="body">European regulators issued a massive fine over Joy-Con drift issues; Nintendo of Europe opted to pay rather than continue litigation.</p>
+  <div class="meta">June 8 · News</div>
+  <a href="https://www.gamesindustry.biz/nintendo-of-europe-agrees-to-pay-35m-fine-for-joy-con-drift-defects" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div><div class="article-card" data-cat="tech">
+  <div class="cat-tag" style="color:#5A7A91">Tech & AI</div>
+  <a href="https://www.gamesindustry.biz/nintendo-confirms-revised-switch-2-console-with-replaceable-battery-for-eu-consumers" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>Nintendo Confirms EU Switch 2 Will Use Removable Battery Design</h4>
+  </a>
+  <p class="body">To comply with new EU battery regulations, Nintendo announced European Switch 2 units will feature a removable battery version—hardware compliance strategy implemented.</p>
+  <div class="meta">June 8 · News</div>
+  <a href="https://www.gamesindustry.biz/nintendo-confirms-revised-switch-2-console-with-replaceable-battery-for-eu-consumers" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div><div class="article-card feature" data-cat="game">
+  <div class="cat-tag" style="color:#B89C5A">Publishing</div>
+  <a href="https://www.gamesindustry.biz/we-walked-away-from-years-of-work-the-long-and-troubled-journey-of-the-wolf-among-us-2" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>Years of Work Lost: The Wolf Among Us 2’s Troubled Development Story</h4>
+  </a>
+  <p class="body">Telltale’s sequel to The Wolf Among Us endured reboots, team turnover, and funding shortages—now developers reveal the long, troubled journey.</p>
+  <div class="meta">June 8 · Feature</div>
+  <a href="https://www.gamesindustry.biz/we-walked-away-from-years-of-work-the-long-and-troubled-journey-of-the-wolf-among-us-2" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div><div class="article-card" data-cat="game">
+  <div class="cat-tag" style="color:#B89C5A">Publishing</div>
+  <a href="https://www.gamesindustry.biz/xbox-confirms-console-exclusivity-will-be-decided-on-case-by-case-basis" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>Xbox Confirms Exclusivity Will Be Evaluated Case-by-Case, No Blanket Policy</h4>
+  </a>
+  <p class="body">Microsoft is further loosening exclusivity boundaries; future games’ multi-platform availability will be decided case by case, making cross-platform strategy more flexible.</p>
+  <div class="meta">June 8 · News</div>
+  <a href="https://www.gamesindustry.biz/xbox-confirms-console-exclusivity-will-be-decided-on-case-by-case-basis" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div><div class="article-card" data-cat="tech">
+  <div class="cat-tag" style="color:#5A7A91">Tech & AI</div>
+  <a href="https://www.gamesindustry.biz/crystal-dynamics-using-generative-ai-for-early-prototyping-but-finished-content-is-human-created" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>Crystal Dynamics Uses Generative AI for Prototyping, Stresses Final Work Is Human-Made</h4>
+  </a>
+  <p class="body">Tomb Raider developer Crystal Dynamics admitted to using generative AI for early prototyping, but promised final deliverables remain human-crafted.</p>
+  <div class="meta">June 8 · News</div>
+  <a href="https://www.gamesindustry.biz/crystal-dynamics-using-generative-ai-for-early-prototyping-but-finished-content-is-human-created" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div></div><div class="day-section"><div class="day-header">June 9</div><div class="article-card feature" data-cat="game">
+  <div class="cat-tag" style="color:#B89C5A">Publishing</div>
+  <a href="https://www.gamesindustry.biz/big-walks-creators-reflect-on-their-six-year-journey" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>Big Walk Team Reflects on Six-Year Marathon</h4>
+  </a>
+  <p class="body">Behind this multiplayer hiking experience, the team shares six years of persistence and repeated trial and error from concept to finished product.</p>
+  <div class="meta">June 9 · Feature</div>
+  <a href="https://www.gamesindustry.biz/big-walks-creators-reflect-on-their-six-year-journey" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div><div class="article-card" data-cat="tech">
+  <div class="cat-tag" style="color:#5A7A91">Tech & AI</div>
+  <a href="https://www.gamesindustry.biz/apple-announces-europes-first-developer-centre" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>Apple Announces First European Developer Center</h4>
+  </a>
+  <p class="body">Apple chose to establish its first official developer center in Europe, aiming to build closer ties with the European developer community and provide more direct support.</p>
+  <div class="meta">June 9 · News</div>
+  <a href="https://www.gamesindustry.biz/apple-announces-europes-first-developer-centre" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div><div class="article-card" data-cat="hotspot">
+  <div class="cat-tag" style="color:#B0855A">Hotspots</div>
+  <a href="https://www.gamesindustry.biz/date-everything-wins-two-accolades-at-the-gayming-awards-2026" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>Date Everything Wins Two Awards at 2026 Gayming Awards</h4>
+  </a>
+  <p class="body">Dating sim Date Everything shone at the Gayming Awards, taking two prizes—once again affirming diverse expression in indie narrative games.</p>
+  <div class="meta">June 9 · News</div>
+  <a href="https://www.gamesindustry.biz/date-everything-wins-two-accolades-at-the-gayming-awards-2026" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div><div class="article-card feature" data-cat="platform">
+  <div class="cat-tag" style="color:#8A7FA0">Platform & Policy</div>
+  <a href="https://www.gamesindustry.biz/product-visibility-needs-a-more-cohesive-and-structural-approach-how-vaultn-aims-to-unify-the-digital-distribution-ecosystem" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>VaultN Launches Unified Digital Distribution Platform to Solve Visibility</h4>
+  </a>
+  <p class="body">Distribution tech company VaultN aims to make games’ exposure and tracking across stores more transparent and efficient by integrating multi-platform data.</p>
+  <div class="meta">June 9 · Feature</div>
+  <a href="https://www.gamesindustry.biz/product-visibility-needs-a-more-cohesive-and-structural-approach-how-vaultn-aims-to-unify-the-digital-distribution-ecosystem" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div><div class="article-card" data-cat="game">
+  <div class="cat-tag" style="color:#B89C5A">Publishing</div>
+  <a href="https://www.gamesindustry.biz/amazon-committed-to-developing-lord-of-the-rings-game-is-evaluating-different-concepts" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>Amazon Reaffirms Lord of the Rings Game Is Still in Development, Evaluating Multiple Concepts</h4>
+  </a>
+  <p class="body">Amazon Games confirmed the Lord of the Rings adaptation has not been cancelled; the team is actively evaluating different creative directions to find the best approach.</p>
+  <div class="meta">June 9 · News</div>
+  <a href="https://www.gamesindustry.biz/amazon-committed-to-developing-lord-of-the-rings-game-is-evaluating-different-concepts" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div><div class="article-card" data-cat="finance">
+  <div class="cat-tag" style="color:#7A9E7D">Financial Data</div>
+  <a href="https://www.gamesindustry.biz/turkiyes-domestic-mobile-revenue-grew-6-to-347m-in-2025" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>Turkey’s Local Mobile Game Market Grows to $347 Million in 2025</h4>
+  </a>
+  <p class="body">Turkey’s mobile game IAP revenue grew 6% year-over-year. Despite macroeconomic instability, the local market continues to expand steadily.</p>
+  <div class="meta">June 9 · News</div>
+  <a href="https://www.gamesindustry.biz/turkiyes-domestic-mobile-revenue-grew-6-to-347m-in-2025" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div><div class="article-card" data-cat="game">
+  <div class="cat-tag" style="color:#B89C5A">Publishing</div>
+  <a href="https://www.gamesindustry.biz/ninja-theory-cancels-project-mara" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>Ninja Theory Cancels Psychological Horror Project Mara</h4>
+  </a>
+  <p class="body">The long-anticipated surreal horror title Project Mara was officially cancelled by Ninja Theory; the studio is redirecting resources to the Hellblade series.</p>
+  <div class="meta">June 9 · News</div>
+  <a href="https://www.gamesindustry.biz/ninja-theory-cancels-project-mara" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div></div><div class="day-section"><div class="day-header">June 10</div><div class="article-card" data-cat="hr">
+  <div class="cat-tag" style="color:#A8726D">HR & Layoffs</div>
+  <a href="https://www.gamesindustry.biz/yet-more-layoffs-reported-at-ubisoft-this-time-in-san-francisco" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>Ubisoft San Francisco Hit by New Round of Layoffs</h4>
+  </a>
+  <p class="body">Ubisoft’s restructuring wave continues westward; the San Francisco team was not spared, with many employees affected.</p>
+  <div class="meta">June 10 · News</div>
+  <a href="https://www.gamesindustry.biz/yet-more-layoffs-reported-at-ubisoft-this-time-in-san-francisco" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div><div class="article-card" data-cat="hr">
+  <div class="cat-tag" style="color:#A8726D">HR & Layoffs</div>
+  <a href="https://www.gamesindustry.biz/xbox-reportedly-planning-more-layoffs-as-ceo-calls-for-xbox-reset" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>Xbox CEO Calls for Reset as Layoff Plans Widen</h4>
+  </a>
+  <p class="body">As Asha Sharma drives Xbox’s full transformation, more layoff news continues to emerge; the pains of reform are ongoing.</p>
+  <div class="meta">June 10 · News</div>
+  <a href="https://www.gamesindustry.biz/xbox-reportedly-planning-more-layoffs-as-ceo-calls-for-xbox-reset" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div><div class="article-card" data-cat="hr">
+  <div class="cat-tag" style="color:#A8726D">HR & Layoffs</div>
+  <a href="https://www.gamesindustry.biz/ubisoft-closing-studios-in-winnipeg-and-belgrade-and-cutting-publishing-roles-worldwide-380-jobs-at-risk" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>Ubisoft Closes Winnipeg and Belgrade Studios, 380 Global Positions at Risk</h4>
+  </a>
+  <p class="body">Ubisoft announced the closure of two overseas studios and a major scaling back of its publishing team, with nearly 400 positions directly affected—an unprecedented global contraction.</p>
+  <div class="meta">June 10 · News</div>
+  <a href="https://www.gamesindustry.biz/ubisoft-closing-studios-in-winnipeg-and-belgrade-and-cutting-publishing-roles-worldwide-380-jobs-at-risk" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div><div class="article-card feature" data-cat="mna">
+  <div class="cat-tag" style="color:#5A7A91">M&A & Partnerships</div>
+  <a href="https://www.gamesindustry.biz/why-the-55bn-acquisition-of-electronic-arts-isnt-your-usual-leveraged-buyout" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>$55 Billion EA Acquisition Is Not a Typical Leveraged Buyout</h4>
+  </a>
+  <p class="body">In-depth analysis reveals EA’s massive privatization deal has a structure fundamentally different from traditional LBOs; capital partners are more focused on long-term IP value than short-term financial arbitrage.</p>
+  <div class="meta">June 10 · Feature</div>
+  <a href="https://www.gamesindustry.biz/why-the-55bn-acquisition-of-electronic-arts-isnt-your-usual-leveraged-buyout" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div><div class="article-card" data-cat="platform">
+  <div class="cat-tag" style="color:#8A7FA0">Platform & Policy</div>
+  <a href="https://www.gamesindustry.biz/esa-warns-no-fakes-act-fails-to-distinguish-between-deepfakes-and-digital-replicas-used-in-video-games" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>ESA Warns Anti-Fakes Act Could Harm Game Digital Recreation Tech</h4>
+  </a>
+  <p class="body">The ESA warns the No Fakes Act has gray areas in distinguishing deepfakes from legitimate in-game digital recreations, potentially exposing developers to legal risk.</p>
+  <div class="meta">June 10 · News</div>
+  <a href="https://www.gamesindustry.biz/esa-warns-no-fakes-act-fails-to-distinguish-between-deepfakes-and-digital-replicas-used-in-video-games" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div><div class="article-card" data-cat="tech">
+  <div class="cat-tag" style="color:#5A7A91">Tech & AI</div>
+  <a href="https://www.gamesindustry.biz/new-arm-tech-enables-the-use-of-unreal-engine-megalights-on-mobile" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>Arm New Architecture Brings Unreal Engine MegaLights to Mobile</h4>
+  </a>
+  <p class="body">ARM unveiled next-gen graphics tech; mobile chips can finally support Unreal Engine 5.4’s MegaLights feature, pushing mobile AAA visuals further.</p>
+  <div class="meta">June 10 · News</div>
+  <a href="https://www.gamesindustry.biz/new-arm-tech-enables-the-use-of-unreal-engine-megalights-on-mobile" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div><div class="article-card" data-cat="finance">
+  <div class="cat-tag" style="color:#7A9E7D">Financial Data</div>
+  <a href="https://www.gamesindustry.biz/frontier-developments-reports-record-profits-in-fy26-turnaround" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>Frontier Developments Posts Record Profit, Turns Around</h4>
+  </a>
+  <p class="body">After a trough marked by underperforming titles, Frontier Developments delivered its best-ever profit in FY26.</p>
+  <div class="meta">June 10 · News</div>
+  <a href="https://www.gamesindustry.biz/frontier-developments-reports-record-profits-in-fy26-turnaround" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div><div class="article-card" data-cat="opinion">
+  <div class="cat-tag" style="color:#D4A574">Analysis</div>
+  <a href="https://www.gamesindustry.biz/xbox-ceo-outlines-strategy-to-prioritise-cost-efficiency-and-exclusive-titles-over-premium-hardware" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>Xbox CEO’s New Vision: Prioritize Exclusives Over Hardware, Pursue Cost Efficiency</h4>
+  </a>
+  <p class="body">Asha Sharma laid out her full governing vision for the first time: Xbox will tilt resources toward exclusive content and platform efficiency rather than competing with Sony on raw hardware specs.</p>
+  <div class="meta">June 10 · News</div>
+  <a href="https://www.gamesindustry.biz/xbox-ceo-outlines-strategy-to-prioritise-cost-efficiency-and-exclusive-titles-over-premium-hardware" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div></div><div class="day-section"><div class="day-header">June 11</div><div class="article-card feature" data-cat="tech">
+  <div class="cat-tag" style="color:#5A7A91">Tech & AI</div>
+  <a href="https://www.gamesindustry.biz/my-worry-is-that-generative-ai-is-poisoning-the-well-take-twos-former-head-of-ai-shares-his-concerns-on-the-current-hype-cycle" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>Former Take-Two AI Chief Fears Generative AI Is Polluting the Creative Well</h4>
+  </a>
+  <p class="body">This veteran who once led Take-Two’s AI operations believes the current misuse of generative AI in content creation will damage the long-term creative ecosystem; the industry must guard against short-sighted hype.</p>
+  <div class="meta">June 11 · Feature</div>
+  <a href="https://www.gamesindustry.biz/my-worry-is-that-generative-ai-is-poisoning-the-well-take-twos-former-head-of-ai-shares-his-concerns-on-the-current-hype-cycle" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div><div class="article-card" data-cat="tech">
+  <div class="cat-tag" style="color:#5A7A91">Tech & AI</div>
+  <a href="https://www.gamesindustry.biz/xbox-says-hardware-pricing-boom-represents-great-opportunity-for-games-streaming" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>Xbox Sees Console Price Surge as Perfect Window for Cloud Gaming Expansion</h4>
+  </a>
+  <p class="body">Facing soaring hardware costs, Microsoft says expensive consoles will push more players toward cloud gaming—xCloud could see a new growth opportunity.</p>
+  <div class="meta">June 11 · News</div>
+  <a href="https://www.gamesindustry.biz/xbox-says-hardware-pricing-boom-represents-great-opportunity-for-games-streaming" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div><div class="article-card feature" data-cat="opinion">
+  <div class="cat-tag" style="color:#D4A574">Analysis</div>
+  <a href="https://www.gamesindustry.biz/analyst-q1-2026-revenue-figures-show-there-is-still-demand-for-compelling-single-player-video-games" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>Q1 Data Shows Single-Player Narrative Games Still Have Strong Market Demand</h4>
+  </a>
+  <p class="body">Analysts, citing Q1 2026 revenue, note that live-service games are not the only answer—well-crafted single-player experiences can still generate meaningful commercial returns.</p>
+  <div class="meta">June 11 · Feature</div>
+  <a href="https://www.gamesindustry.biz/analyst-q1-2026-revenue-figures-show-there-is-still-demand-for-compelling-single-player-video-games" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div><div class="article-card" data-cat="mna">
+  <div class="cat-tag" style="color:#5A7A91">M&A & Partnerships</div>
+  <a href="https://www.gamesindustry.biz/jin-universe-studios-launches-with-investor-backing-to-fund-debut-title-aether-dawn" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit">
+    <h4>New Studio Jin Universe Launches, Debut Title Aether Dawn Secures Investor Backing</h4>
+  </a>
+  <p class="body">New team Jin Universe Studios, formed by veteran developers, has officially debuted, with its debut title Aether Dawn already funded.</p>
+  <div class="meta">June 11 · News</div>
+  <a href="https://www.gamesindustry.biz/jin-universe-studios-launches-with-investor-backing-to-fund-debut-title-aether-dawn" target="_blank" rel="noopener noreferrer" class="source-link">Source →</a>
+</div></div><div class="filter-bottom">
+  <span class="fchip active" data-filter="all" onclick="applyFilter('week2','all')">All</span>
+  <span class="fchip" data-filter="hotspot" onclick="applyFilter('week2','hotspot')">Hotspots</span>
+  <span class="fchip" data-filter="mna" onclick="applyFilter('week2','mna')">M&A & Partnerships</span>
+  <span class="fchip" data-filter="finance" onclick="applyFilter('week2','finance')">Financial Data</span>
+  <span class="fchip" data-filter="hr" onclick="applyFilter('week2','hr')">HR & Layoffs</span>
+  <span class="fchip" data-filter="platform" onclick="applyFilter('week2','platform')">Platform & Policy</span>
+  <span class="fchip" data-filter="tech" onclick="applyFilter('week2','tech')">Tech & AI</span>
+  <span class="fchip" data-filter="game" onclick="applyFilter('week2','game')">Publishing</span>
+  <span class="fchip" data-filter="opinion" onclick="applyFilter('week2','opinion')">Analysis</span>
+</div>
+  </div>
+<script>
+// === Inline Data ===
+var sigs = {"sig_1": {"label": "dominant", "title": "Xbox Strategic Restructuring and Ongoing Industry Layoffs", "color": "var(--accent-warm)", "desc": "June brought massive Xbox upheaval: CEO Asha Sharma announced a 'reset' strategy prioritizing exclusive content and cost efficiency over high-end hardware; Xbox Game Studios head Craig Duncan and chief of staff Louise O'Connor both departed; the company is reportedly considering closing Compulsion Games, with Double Fine and Ninja Theory also said to be at risk; meanwhile EA, Ubisoft, Bungie, Kabam, Metacore, OtherSide, and Vertigo Games all reported layoffs or closures.", "why": "This signals Microsoft's gaming division entering deep contraction, shifting from full-spectrum expansion in 'content + services + hardware' to focusing on core strengths. The industry is undergoing post-pandemic restructuring: the over-expanded live-service bubble has burst, investment has tightened, and mid-tier and indie teams have borne the brunt.", "strategic": "Developers need to reassess their dependence on the Xbox platform; publishers should watch for uncertainties in Xbox's 'case-by-case' exclusivity policy; small and mid-sized teams should adopt multi-platform publishing as the default strategy.", "articles": [{"title": "Xbox Reportedly Planning More Layoffs as CEO Calls for Reset", "url": "https://www.gamesindustry.biz/xbox-reportedly-planning-more-layoffs-as-ceo-calls-for-xbox-reset"}, {"title": "Xbox CEO’s New Vision: Prioritize Exclusives Over Hardware, Pursue Cost Efficiency", "url": "https://www.gamesindustry.biz/xbox-ceo-outlines-strategy-to-prioritise-cost-efficiency-and-exclusive-titles-over-premium-hardware"}, {"title": "Xbox Game Studios Head and Chief of Staff Both Depart", "url": "https://www.gamesindustry.biz/xbox-game-studios-boss-craig-duncan-and-chief-of-staff-louise-oconnor-step-down"}, {"title": "Xbox Reportedly Considering Closing Compulsion Games; Double Fine and Ninja Theory Also at Risk", "url": "https://www.gamesindustry.biz/xbox-is-reportedly-considering-closing-south-of-midnight-studio-compulsion-games-with-double-fine-and-ninja-theory-also-allegedly-at-risk"}]}, "sig_2": {"label": "recurring", "title": "AI Game Development: Controversy and Accelerating Divergence", "color": "var(--accent-blue)", "desc": "This month the AI debate sharply diverged: EA's senior leadership touted AI for bringing ‘genuine creativity gains’ and ‘faster prototyping’; Crystal Dynamics admitted using generative AI for early prototypes but emphasized ‘final content is human-created’. Yet a former Take-Two AI chief warned that ‘generative AI is polluting the creative well’; an opinion piece pointed out that AI costs are rising but practical evidence is limited; Epic CEO Tim Sweeney criticized Valve's handling of AI labels on Steam as ‘highly irresponsible’.", "why": "The industry's attitude toward AI has shifted from ‘whether to adopt’ to ‘how to adopt.’ Significant productivity gaps will emerge between studios of different sizes and cultures; the long-term competitive difference between ‘AI-native’ and ‘AI-resistant’ teams warrants close observation.", "strategic": "Publishers need to establish transparent AI usage policies to maintain player trust; developers should carefully assess the true ROI of AI tools, avoiding blind pursuit of hype cycles while neglecting creative ethics.", "articles": [{"title": "EA Says AI Speeds Up Prototyping and Fuels Studio Creativity", "url": "https://www.gamesindustry.biz/ea-ai-is-delivering-faster-prototyping-and-a-real-rise-in-creativity-in-its-studios"}, {"title": "Former Take-Two AI Chief Fears Generative AI Is Polluting the Creative Well", "url": "https://www.gamesindustry.biz/my-worry-is-that-generative-ai-is-poisoning-the-well-take-twos-former-head-of-ai-shares-his-concerns-on-the-current-hype-cycle"}, {"title": "AI in Game Development: Real Utility Far Below Cost Increases", "url": "https://www.gamesindustry.biz/as-ai-costs-rise-theres-little-evidence-of-major-utility-in-game-development-opinion"}, {"title": "Epic CEO Slams Valve’s Steam AI Labeling as Highly Irresponsible", "url": "https://www.gamesindustry.biz/epics-sweeney-claims-steam-ai-labels-are-really-irresponsible-of-valve"}]}, "sig_3": {"label": "recurring", "title": "Global Hardware Component Crisis Forces Console Price Surge", "color": "var(--accent-blue)", "desc": "Xbox announced global price hikes of $100–150 and cancelled the 2TB model; Valve revealed Steam Machine starts at $1,049 (far exceeding expectations), admitting ‘original pricing is no longer viable’; Micron warned chip shortages will ‘gradually improve’ through 2028. Analysts note $1,000 may become the starting price for next-gen consoles. Xbox is trying to reframe this crisis as an ‘opportunity’ for cloud gaming / streaming.", "why": "This marks the game hardware market entering a period of high inflation; consoles’ positioning as affordable mass-market consumer goods faces a fundamental challenge. Consumers may be forced to turn to lower-end SKUs, refurbished units, or cloud gaming subscriptions.", "strategic": "Platform holders need to explore new models such as tiered pricing, cloud gaming alternatives, and hardware leasing; developers should adapt to a wider range of performance specifications, not assuming all players can afford high-end hardware.", "articles": [{"title": "Microsoft Hikes Xbox Prices Globally and Cancels 2TB Model", "url": "https://www.gamesindustry.biz/microsoft-significantly-increases-xbox-prices-worldwide-and-withdraws-2tb-model-citing-components-crisis"}, {"title": "Valve Steam Machine Starts Above $1,000, Original Plans Abandoned Due to Supply Crisis", "url": "https://www.gamesindustry.biz/valves-steam-machine-price-starts-at-1049-879-original-pricing-no-longer-viable-due-to-hardware-supply-issues"}, {"title": "Micron Predicts Chip Shortages Won’t Ease Until 2028", "url": "https://www.gamesindustry.biz/micron-says-chip-shortage-will-improve-gradually-in-2028"}]}, "sig_4": {"label": "recurring", "title": "Game Pricing Paradigm Shift and Accelerated End of Physical Discs", "color": "var(--accent-blue)", "desc": "Rockstar confirmed GTA 6 at $79.99 standard and $99.99 ultimate, with physical editions containing download codes only. Six analysts collectively assessed whether this becomes industry standard: most believe only a top-tier IP like GTA can sustain $80 pricing, and blind price hikes will face consumer backlash. The Switch 2 has already pushed U.S. physical game spending to its first year-over-year increase since 2009, but the digital trend is irreversible.", "why": "If the $80 pricing benchmark is widely accepted, it will redefine the AAA revenue ceiling; all-digital distribution eliminates competition from the secondhand market, giving publishers complete pricing control but also raising the barrier to entry for consumers.", "strategic": "Publishers can leverage this to increase ARPU, but need to keep mid-sized IPs at $60–70 pricing to maintain the user base; digital-only releases demand more mature preloading and day-one server infrastructure.", "articles": [{"title": "GTA 6 Priced at $79.99, Digital-Only Download", "url": "https://www.gamesindustry.biz/gta-6-will-launch-at-7999-and-will-be-download-only"}, {"title": "GTA 6’s $80 Price Tag Could Become New Standard; Will Physical Editions Die Out?", "url": "https://www.gamesindustry.biz/gta-6-will-80-be-the-new-standard-and-will-more-publishers-start-to-skip-physical-releases"}, {"title": "Analysts Predict How Many Copies GTA 6 Will Sell at $80", "url": "https://www.gamesindustry.biz/gta-6-sales-predictions-how-many-copies-will-rockstar-sell-at-80"}]}, "sig_5": {"label": "recurring", "title": "Mega-Acquisitions and New Investment Funds Emerging in Parallel", "color": "var(--accent-blue)", "desc": "EA's $55 billion takeover by a Saudi PIF-led consortium is nearing completion (a record-breaking LBO), with JPMorgan providing over $20 billion in debt financing. Analysis suggests massive debt will force EA to cut reinvestment, potentially divesting non-core IPs like The Sims. Meanwhile, Griffin Gaming Partners invested in TinyBuild, Atari acquired Hipster Whale, Denmu launched a $50 million fund, and Vgames introduced a $10 million indie fund—showing capital is still seeking quality game assets.", "why": "Saudi Arabia gains sports, esports, and digital media soft power through the EA acquisition, aligning with its 2034 World Cup hosting strategy. Smaller deals show specialized gaming VCs remain interested in premium IPs, while mid-tier studios still face a tough funding environment.", "strategic": "Indie developers should understand investor mindsets, prepare reasonable return expectations and derisking plans; founders need to assess how strategic acquisitions vs. financial investments differently affect creative independence.", "articles": [{"title": "$55 Billion EA Acquisition Is Not a Typical Leveraged Buyout", "url": "https://www.gamesindustry.biz/why-the-55bn-acquisition-of-electronic-arts-isnt-your-usual-leveraged-buyout"}, {"title": "Griffin Gaming Partners Invests in Indie Publisher TinyBuild", "url": "https://www.gamesindustry.biz/griffin-gaming-partners-invests-in-tinybuild"}, {"title": "New Fund Denmu Raises $50 Million for Distinctive Author-Led Developers", "url": "https://www.gamesindustry.biz/why-new-investment-house-denmu-has-50m-to-give-to-auteur-developers"}]}, "sig_6": {"label": "emerging", "title": "Developer Unionization and Labor Rights Gaining Momentum", "color": "var(--accent-sage)", "desc": "Rockstar staff formed an independent union; Ubisoft Barcelona employees went on strike over a 51-person layoff plan, demanding no further mass layoffs for five years; the CWA publicly opposed Xbox layoffs, stating employees are not ‘disposable’. Obsidian faces a class-action lawsuit alleging systematic wage and hour violations, while a UK labor tribunal rejected Rockstar’s request to dismiss ‘blacklist’ allegations.", "why": "A long history of unchecked layoff culture and normalized crunch is fueling developer collective action. This will increase publishers’ labor costs and may change studio management models, but could also improve overall industry sustainability.", "strategic": "More transparent HR policies and employee communication mechanisms are needed to reduce legal and reputational risks; developers should understand the collective bargaining rights granted by local labor laws.", "articles": [{"title": "Rockstar Staff Form Union Amid Lawsuits", "url": "https://www.gamesindustry.biz/rockstar-employees-form-union-amid-ongoing-legal-claims"}, {"title": "Ubisoft Barcelona Staff Strike Over 51 Layoffs", "url": "https://www.gamesindustry.biz/ubisoft-barcelona-staff-go-on-strike-over-51-staff-being-laid-off"}, {"title": "CWA Union: Xbox Employees Are Not Disposable", "url": "https://www.gamesindustry.biz/cwa-union-says-xbox-workers-are-not-disposable-as-layoffs-loom"}]}};
+var evts = {"evt_1": {"date": "06-25", "title": "GTA 6 Priced at $79.99 with All-Digital Release", "brief": "Rockstar announced GTA 6 standard edition at $79.99 and ultimate at $99.99, with physical editions containing download codes only—no disc. Analysts view this as setting a new price ceiling for AAA games, but not a universal standard for all titles. Take-Two already derives 97% of revenue from digital channels; removing discs will completely eliminate competition from the secondhand market.", "impact": "Will push industry pricing benchmarks higher, accelerate the demise of physical games, give publishers more complete pricing control, but also raise the barrier to entry for players.", "url": "https://www.gamesindustry.biz/gta-6-will-launch-at-7999-and-will-be-download-only", "articles": [{"title": "GTA 6 Priced at $79.99, Digital-Only Download", "url": "https://www.gamesindustry.biz/gta-6-will-launch-at-7999-and-will-be-download-only"}, {"title": "GTA 6’s $80 Price Tag Could Become New Standard; Will Physical Editions Die Out?", "url": "https://www.gamesindustry.biz/gta-6-will-80-be-the-new-standard-and-will-more-publishers-start-to-skip-physical-releases"}, {"title": "Analysts Predict How Many Copies GTA 6 Will Sell at $80", "url": "https://www.gamesindustry.biz/gta-6-sales-predictions-how-many-copies-will-rockstar-sell-at-80"}], "ss": [{"id": "sig_4", "color": "var(--accent-blue)", "title": "Game Pricing Paradigm Shift and Accelerated End of Physical Discs"}]}, "evt_2": {"date": "06-10", "title": "EA $55 Billion Record-Breaking LBO Nearing Completion", "brief": "A consortium led by Saudi PIF (to hold 93.4%), Silver Lake, and Affinity Partners is acquiring EA for $55 billion, expected to close by end of June. JPMorgan is providing over $20 billion in debt financing. Analysts note the massive debt load will force EA to reduce reinvestment, potentially divesting non-core IPs like The Sims while prioritizing sports and esports assets to serve Saudi soft power and the Esports World Cup strategy.", "impact": "This is the largest LBO in gaming history and will profoundly change EA’s development priorities, triggering widespread debate about Saudi influence and the erosion of creative freedom by debt.", "url": "https://www.gamesindustry.biz/why-the-55bn-acquisition-of-electronic-arts-isnt-your-usual-leveraged-buyout", "articles": [{"title": "$55 Billion EA Acquisition Is Not a Typical Leveraged Buyout", "url": "https://www.gamesindustry.biz/why-the-55bn-acquisition-of-electronic-arts-isnt-your-usual-leveraged-buyout"}], "ss": [{"id": "sig_5", "color": "var(--accent-blue)", "title": "Mega-Acquisitions and New Investment Funds Emerging in Parallel"}]}, "evt_3": {"date": "06-26", "title": "Sony Cuts 292 Bungie Staff, Halts Destiny 2 Development", "brief": "PlayStation confirmed cutting 292 Bungie staff (affecting most of the Destiny team) while halting Destiny 2 development. Marathon remains in development. Sony has written down $765 million since acquiring Bungie for $3.6 billion in 2022. In the same month PlayStation hardware May sales fell to the lowest point since 2000.", "impact": "Marks a major setback for Sony’s live-service investments; Destiny, an IP that once defined the industry, is heading toward extinction, also reflecting the integration challenges after mega-acquisitions and the bursting of the live-service bubble.", "url": "https://www.gamesindustry.biz/sony-cuts-292-jobs-at-destiny-maker-bungie", "articles": [{"title": "Sony Cuts 292 Jobs at Bungie", "url": "https://www.gamesindustry.biz/sony-cuts-292-jobs-at-destiny-maker-bungie"}, {"title": "PlayStation Hardware May Sales Lowest Since 2000", "url": "https://www.gamesindustry.biz/playstation-hardware-sales-fall-to-their-lowest-may-total-since-2000-us-monthly-charts"}], "ss": [{"id": "sig_1", "color": "var(--accent-warm)", "title": "Xbox Strategic Restructuring and Ongoing Industry Layoffs"}]}, "evt_4": {"date": "06-25", "title": "Xbox Consoles Hike Prices Globally Amid Component Crisis", "brief": "Microsoft announced Xbox Series prices rising by $100–150 across the board, with the 2TB model cancelled. The company cited memory and storage costs having risen 2.5x, expected to double again by fall 2027. Steam Machine (starting at $1,049) and Apple Mac/iPad also raised prices, showing the component crisis rippling through the entire consumer electronics industry.", "impact": "The console’s positioning as affordable mass-market entertainment hardware faces a fundamental challenge, potentially forcing platform holders to rely on cloud gaming and subscriptions to retain price-sensitive users, and will also affect next-gen console pricing strategy.", "url": "https://www.gamesindustry.biz/microsoft-significantly-increases-xbox-prices-worldwide-and-withdraws-2tb-model-citing-components-crisis", "articles": [{"title": "Microsoft Hikes Xbox Prices Globally and Cancels 2TB Model", "url": "https://www.gamesindustry.biz/microsoft-significantly-increases-xbox-prices-worldwide-and-withdraws-2tb-model-citing-components-crisis"}, {"title": "Valve Steam Machine Starts Above $1,000, Original Plans Abandoned Due to Supply Crisis", "url": "https://www.gamesindustry.biz/valves-steam-machine-price-starts-at-1049-879-original-pricing-no-longer-viable-due-to-hardware-supply-issues"}], "ss": [{"id": "sig_3", "color": "var(--accent-blue)", "title": "Global Hardware Component Crisis Forces Console Price Surge"}]}, "evt_5": {"date": "06-18", "title": "Unreal Engine 6 and UE 5.8 Unveiled; UEFN Paid Creators Over $1 Billion", "brief": "Epic unveiled Unreal Engine 6 (planned for late 2027 early access) and UE 5.8 at State of Unreal 2026. UE6 will support Verse programming, cross-game content interoperability, and MCP AI plug-ins. UE 5.8 is the last major version. Epic also announced UEFN has paid creators over $1 billion.", "impact": "Epic continues to advance its trinity ecosystem strategy of ‘engine + platform + creator economy’; UE6’s cross-platform interoperability may change how game assets flow, but also means deeper developer dependence on the Epic ecosystem.", "url": "https://www.gamesindustry.biz/everything-you-need-to-know-from-state-of-unreal-2026-unreal-engine-6-unreal-engine-58-and-1bn-paid-to-fortnite-devs", "articles": [{"title": "State of Unreal 2026 Highlights: Unreal Engine 6, UE 5.8 and $1 Billion Creator Payouts", "url": "https://www.gamesindustry.biz/everything-you-need-to-know-from-state-of-unreal-2026-unreal-engine-6-unreal-engine-58-and-1bn-paid-to-fortnite-devs"}], "ss": [{"id": "sig_2", "color": "var(--accent-blue)", "title": "AI Game Development: Controversy and Accelerating Divergence"}]}};
+
+// === SCROLL NAVIGATION ===
+function scrollToSection(sectionId) {
+  var el = document.getElementById(sectionId);
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+// === TAB SWITCHING ===
+function switchTab(tabId) {
+  document.querySelectorAll('.tab-btn').forEach(function(t) {
+    t.classList.remove('active');
+  });
+  document.querySelectorAll('.tab-btn[data-tab="' + tabId + '"]').forEach(function(t) {
+    t.classList.add('active');
+  });
+  document.querySelectorAll('.panel').forEach(function(p) {
+    p.style.display = 'none';
+    p.classList.remove('active');
+  });
+  var target = document.getElementById(tabId === 'summary' ? 'summary-panel' : tabId);
+  if (target) {
+    target.style.display = 'block';
+    target.classList.add('active');
+    window.scrollTo(0, 0);
+  }
+}
+
+// === WEEK FILTERING ===
+function filterWeek(weekId, cat) {
+  var panel = document.getElementById(weekId);
+  if (!panel) return;
+  var cards = panel.querySelectorAll('.article-card');
+  cards.forEach(function(c) {
+    if (cat === 'all' || c.dataset.cat === cat) {
+      c.style.display = 'block';
+    } else {
+      c.style.display = 'none';
+    }
+  });
+  var chips = panel.querySelectorAll('.fchip');
+  chips.forEach(function(f) {
+    f.classList.toggle('active', f.dataset.filter === cat);
+  });
+}
+
+function applyFilter(weekId, filterId) {
+  filterWeek(weekId, filterId);
+}
+
+// === DRAWER: OPEN ===
+function openDrawer(type, id) {
+  var overlay = document.getElementById('drawer-overlay');
+  var panel = document.getElementById('drawer-panel');
+  var content = document.getElementById('drawer-content');
+  if (!content) return;
+  if (type === 'sig' && sigs[id]) {
+    content.innerHTML = buildSignalDrawer(sigs[id]);
+  } else if (type === 'evt' && evts[id]) {
+    content.innerHTML = buildEventDrawer(evts[id]);
+  }
+  overlay.classList.add('active');
+  panel.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+// === DRAWER: BUILD SIGNAL CONTENT ===
+function buildSignalDrawer(s) {
+  var html = '<div class="drawer-header">' +
+    '<div><span class="badge" style="background:' +
+    (s.label === 'dominant' ? 'var(--accent-warm)' : s.label === 'recurring' ? 'var(--accent-blue)' : 'var(--accent-sage)') +
+    ';color:#fff">' +
+    (s.label === 'dominant' ? 'Dominant Trend' : s.label === 'recurring' ? 'Ongoing Trend' : 'Emerging Signal') +
+    '</span><h3 style="margin-top:8px">' + s.title + '</h3></div>' +
+    '<button class="drawer-close" onclick="closeDrawer()">✕</button></div>';
+  html += '<div class="drawer-section"><div class="ds-label">Detailed Analysis</div><div class="ds-content">' + s.desc + '</div></div>';
+  html += '<div class="drawer-section"><div class="ds-label">Industry Takeaways</div><div class="ds-content">' + s.why + '</div></div>';
+  if (s.strategic) {
+    html += '<div class="drawer-section"><div class="ds-label">Strategic Implications</div><div class="ds-content">' + s.strategic + '</div></div>';
+  }
+  if (s.industry_significance) {
+    html += '<div class="drawer-section"><div class="ds-label">Industry Significance</div><div class="ds-content">' + s.industry_significance + '</div></div>';
+  }
+  if (s.articles && s.articles.length > 0) {
+    html += '<div class="drawer-section"><div class="ds-label">Related Articles</div>';
+    s.articles.forEach(function(a) {
+      html += '<div style="margin-top:8px"><a href="' + a.url + '" target="_blank" rel="noopener noreferrer" style="color:var(--accent-blue);text-decoration:none;font-size:14px">' + a.title + '</a></div>';
+    });
+    html += '</div>';
+  }
+  return html;
+}
+
+// === DRAWER: BUILD EVENT CONTENT ===
+function buildEventDrawer(e) {
+  var html = '<div class="drawer-header">' +
+    '<div><span class="badge" style="background:var(--accent-lavender);color:#fff">' + e.date + '</span>' +
+    '<h3 style="margin-top:8px">' + e.title + '</h3></div>' +
+    '<button class="drawer-close" onclick="closeDrawer()">✕</button></div>';
+  html += '<div class="drawer-section"><div class="ds-label">Detailed Analysis</div><div class="ds-content">' + e.brief + '</div></div>';
+  html += '<div class="drawer-section"><div class="ds-label">Industry Takeaways</div><div class="ds-content">' + e.impact + '</div></div>';
+  if (e.strategic) {
+    html += '<div class="drawer-section"><div class="ds-label">Strategic Implications</div><div class="ds-content">' + e.strategic + '</div></div>';
+  }
+  if (e.url) {
+    html += '<div class="drawer-section"><div class="ds-label">Source Link</div>';
+    html += '<div style="margin-top:8px"><a href="' + e.url + '" target="_blank" rel="noopener noreferrer" style="color:var(--accent-blue);text-decoration:none;font-size:14px">View Source</a></div>';
+    html += '</div>';
+  }
+  if (e.articles && e.articles.length > 0) {
+    html += '<div class="drawer-section"><div class="ds-label">Related Articles</div>';
+    e.articles.forEach(function(a) {
+      html += '<div style="margin-top:8px"><a href="' + a.url + '" target="_blank" rel="noopener noreferrer" style="color:var(--accent-blue);text-decoration:none;font-size:14px">' + a.title + '</a></div>';
+    });
+    html += '</div>';
+  }
+  if (e.ss) {
+    html += '<div class="drawer-section"><div class="ds-label">Related Signals</div>';
+    e.ss.forEach(function(s) {
+      html += '<div class="related-signal" data-sigid="' + (s.id || '').replace(/"/g, '&quot;') + '" style="margin-top:6px;padding:8px 12px;background:var(--bg-secondary);border-radius:8px;cursor:pointer">' +
+        '<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:' + (s.color || 'var(--accent-blue)') + ';margin-right:6px"></span>' +
+        s.title + '</div>';
+    });
+    html += '</div>';
+  }
+  return html;
+}
+
+// === DRAWER: CLOSE ===
+function closeDrawer() {
+  document.getElementById('drawer-overlay').classList.remove('active');
+  document.getElementById('drawer-panel').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+// === KEYBOARD SHORTCUTS ===
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeDrawer();
+  if (e.key === '0' || e.key === '`' || e.key === '~') switchTab('summary');
+  if (e.key >= '1' && e.key <= '5') switchTab('week' + e.key);
+});
+
+// === EVENT DELEGATION: Related Signal clicks inside Drawer ===
+document.addEventListener('click', function(e) {
+  var rel = e.target.closest('.related-signal');
+  if (rel && rel.dataset && rel.dataset.sigid) {
+    closeDrawer();
+    setTimeout(function() { openDrawer('sig', rel.dataset.sigid); }, 350);
+  }
+});
+
+// === INIT ===
+document.addEventListener('DOMContentLoaded', function() {
+  switchTab('summary');
+});
+</script>
+</body>
+</html>
